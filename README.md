@@ -24,6 +24,11 @@ These formats let AI, agents, scrapers, and applicant tracking systems read the 
 All of these are generated (git-ignored). Do not edit them by hand. `portrait.jpg`
 is the hero photo (web only; the PDF stays photo-free).
 
+Page markup lives in [`templates/`](templates) as Jinja templates, and the styles
+and theme script in [`assets/`](assets). `build.py` holds the data handling and
+renders the templates; it contains no HTML. Values are autoescaped, so nothing
+needs escaping by hand.
+
 Contact details are **not** in the content. `build.py` reads `PHONE_NUMBER` /
 `EMAIL_ADDRESS` / `HOMEPAGE` from the environment at build time, so no personal
 phone/email lives in the source. Any value that is unset is omitted.
@@ -49,7 +54,7 @@ not deploy.
 ## Build locally
 
 ```bash
-python3 -m pip install pyyaml weasyprint python-docx   # WeasyPrint needs pango/cairo (brew install pango on macOS)
+python3 -m pip install pyyaml jinja2 weasyprint python-docx   # WeasyPrint needs pango/cairo (brew install pango on macOS)
 export EMAIL_ADDRESS="you@example.com" HOMEPAGE="www.linkedin.com/in/kazemisoroush"
 python3 build.py            # writes index.html, resume.json/txt, llms.txt, resume.docx, resume.pdf
 open index.html

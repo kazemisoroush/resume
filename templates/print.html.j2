@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>{{ name }} Résumé</title>
+<meta name="author" content="{{ name }}" />
+<meta name="description" content="{{ name }}, {{ title }}, {{ experience[0].role }} at {{ experience[0].org }}." />
+<meta name="keywords" content="{{ keywords }}" />
+<meta name="generator" content="build.py" />
+<link rel="attachment" href="{{ json_href }}" title="resume.json" />
+<style>
+{{ print_css }}</style>
+</head>
+<body>
+  <header>
+    <h1>{{ name }}</h1>
+    <p class="role">{{ eyebrow }}</p>
+    <p class="contact">{{ location }}, {{ country }}{% for c in contact_links %}  ·  {% if c.href %}<a href="{{ c.href }}">{{ c.text }}</a>{% else %}{{ c.text }}{% endif %}{% endfor %}</p>
+  </header>
+  <hr class="hr" />
+  <p class="summary">{{ summary }}</p>
+  <section>
+    <h2>Experience</h2>
+{% for e in experience %}
+    <article class="entry">
+      <h3>{{ e.role }}<span class="org">, {{ e.org }}</span></h3>
+      <p class="meta">{% if is_present(e.end) %}<span class="now">{{ e.start }} — Now</span>{% else %}{{ e.start }} — {{ e.end }}{% endif %}  ·  {{ e.city }}, {{ e.country | ccode }}</p>
+      <p class="sum">{{ e.summary }}</p>
+{% if e.bullets %}
+      <ul>
+{% for b in e.bullets %}
+        <li>{{ b }}</li>
+{% endfor %}
+      </ul>
+{% endif %}
+{% if e.tech %}
+      <p class="stack"><b>Stack</b>{{ e.tech | stack }}</p>
+{% endif %}
+    </article>
+{% endfor %}
+  </section>
+  <section>
+    <h2>Skills</h2>
+{% for sk in skills %}
+    <p class="skill"><b>{{ sk.label }}</b>{{ sk['items'] }}</p>
+{% endfor %}
+  </section>
+  <section>
+    <h2>Education</h2>
+{% for ed in education %}
+    <div class="edu">
+      <span class="deg">{{ ed.degree }}</span>, {{ ed.org }}
+      <p class="meta2">{{ ed.start }} — {{ ed.end }}  ·  {{ ed.detail }}</p>
+    </div>
+{% endfor %}
+  </section>
+</body>
+</html>
