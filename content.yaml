@@ -5,9 +5,9 @@
 
 name: Soroush Kazemi
 title: Technology Leader            # shown under the name on the PDF
-eyebrow: Technology Leader · Cloud Platform Engineering   # small header line on the web page
-current: Senior Manager @ Macquarie Group                 # role line on the web page
-tagline: building the cloud control plane a whole company builds on.   # hero sub-line (after "<role> at <org>, ")
+eyebrow: Technology Leader · AI-First Engineering · Cloud Platforms   # small header line on the web page
+current: Technical Director, Energy @ 10x Labs                       # role line on the web page
+tagline: owning how engineering gets done in an AI-first delivery company.   # hero sub-line (after "<role> at <org>, ")
 location: Sydney, NSW
 country: Australia
 github: https://github.com/kazemisoroush
@@ -24,14 +24,42 @@ about:
     engineering standards, pair programming, and agility.
 
 experience:
+  - role: Technical Director, Energy
+    org: 10x Labs
+    city: Sydney
+    country: Australia
+    start: Mar 2026
+    end: Present
+    summary: >-
+      Technical authority for major client delivery projects at an AI strategy,
+      workflow automation, and custom software company. Joined as a part-time
+      Senior Software Lead in March 2026 and moved into the permanent Technical
+      Director role in August 2026.
+    bullets:
+      - >-
+        Design the architecture, service boundaries, data models, and
+        implementation patterns for complex systems before development starts,
+        so engineers build from a clear direction.
+      - >-
+        Own engineering quality across projects through prompt pull request
+        review, engineering standards, and early escalation when delivery
+        drifts.
+      - >-
+        Established AI-first engineering at the company, with workflows and
+        written rules for AI-assisted development and AI-generated code.
+      - >-
+        Give leadership clear delivery visibility: what is done, what remains,
+        and whether each project is tracking against time and cost.
+    tech: Claude Code, AI-assisted development, AWS
+
   - role: Senior Manager
     org: Macquarie Group
     city: Sydney
     country: Australia
     start: Jan 2024
-    end: Present
+    end: Aug 2026
     summary: >-
-      Leading the development of a company-wide cloud control plane. Driving
+      Led the development of a company-wide cloud control plane. Drove
       engineering excellence through automation, CI/CD, and quality-driven
       practices.
     bullets:
