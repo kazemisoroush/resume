@@ -30,8 +30,8 @@ def read(name):
 def test_json_resume_is_valid_and_ordered():
     r = json.loads(read("resume.json"))
     assert r["basics"]["name"] == "Soroush Kazemi"
-    assert r["work"][0]["name"] == "Macquarie Group"
-    assert r["work"][0]["position"] == "Senior Manager"
+    assert r["work"][0]["name"] == "10x Labs"
+    assert r["work"][0]["position"] == "Technical Director, Energy"
     assert r["work"][0]["highlights"], "the current role should have highlights"
     # A skill group with a parenthesised list stays as one keyword group.
     assert any("AWS (EKS" in kw for sk in r["skills"] for kw in sk["keywords"])
