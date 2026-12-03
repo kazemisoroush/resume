@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ name }}, {{ title }}</title>
+<meta name="description" content="{{ name }}, {{ title }}, based in {{ location }}. Résumé and portfolio." />
+<style>
+{{ site_css }}</style>
+{{ jsonld }}</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle colour theme"></button>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="kicker anim d1">{{ eyebrow }}</p>
+          <h1 class="anim d1">{{ name }}</h1>
+          <p class="subline anim d2"><b>{{ experience[0].role }}</b> at {{ experience[0].org }}, {{ tagline }}</p>
+          <p class="meta-row anim d2">{{ location }} · {{ country }}</p>
+          <div class="actions anim d3">
+            <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Open PDF résumé ↗</a>
+            <a class="btn alt" href="resume.docx">Word (.docx) ↓</a>
+            <nav class="links">{% for l in links %}{% if not loop.first %} {% endif %}<a href="{{ l.href }}"{% if l.external %} target="_blank" rel="noopener"{% endif %}>{{ l.text }}</a>{% endfor %}</nav>
+          </div>
+        </div>
+        <img class="portrait anim d2" src="{{ photo }}" alt="{{ name }}" width="172" height="215" />
+      </div>
+    </header>
+
+    <section class="about anim d4">
+{% for para in about %}
+      <p>{{ para }}</p>
+{% endfor %}
+    </section>
+
+    <section>
+      <div class="rule-head"><span class="label">Experience</span></div>
+{% for e in experience %}
+
+      <div class="entry">
+        <div class="when">{% if is_present(e.end) %}<span class="now">{{ e.start }} — Now</span>{% else %}{{ e.start }} — {{ e.end }}{% endif %}<span class="place">{{ e.city }}, {{ e.country | ccode }}</span></div>
+        <div class="what">
+          <h3 class="role">{{ e.role }}</h3>
+          <p class="org"><b>{{ e.org }}</b></p>
+          <p class="summary">{{ e.summary }}</p>
+{% if e.bullets %}
+          <ul class="bul">
+{% for b in e.bullets %}
+            <li>{{ b }}</li>
+{% endfor %}
+          </ul>
+{% endif %}
+{% if e.tech %}
+          <p class="stack"><span class="k">Stack</span>{{ e.tech | stack }}</p>
+{% endif %}
+        </div>
+      </div>
+{% endfor %}
+    </section>
+
+    <section>
+      <div class="rule-head"><span class="label">Skills</span></div>
+      <div class="rows">
+{% for sk in skills %}
+        <div class="row">
+          <div class="k">{{ sk.label }}</div>
+          <div class="v">{{ sk['items'] }}</div>
+        </div>
+{% endfor %}
+      </div>
+    </section>
+
+    <section>
+      <div class="rule-head"><span class="label">Education</span></div>
+      <div class="rows">
+{% for ed in education %}
+        <div class="row">
+          <div class="k">{{ ed.start }} — {{ ed.end }}</div>
+          <div class="v"><span class="deg">{{ ed.degree }}</span><br><span class="sub">{{ ed.org }} · {{ ed.detail }}</span></div>
+        </div>
+{% endfor %}
+      </div>
+    </section>
+
+    <footer>
+      References available on request.
+    </footer>
+  </div>
+
+<script>
+{{ site_js }}</script>
+</body>
+</html>

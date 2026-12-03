@@ -37,7 +37,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 fonts-ibm-plex
-          python3 -m pip install --quiet weasyprint pyyaml pypdf pytest python-docx
+          python3 -m pip install --quiet weasyprint pyyaml jinja2 pypdf pytest python-docx
 
       # content.yaml is the single source of truth; render the site, the print
       # document, the structured data, and the PDF. Contact details come from

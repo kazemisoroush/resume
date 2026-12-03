@@ -44,6 +44,18 @@ def test_plain_text_has_all_sections():
         assert token in t
 
 
+def test_page_values_are_autoescaped():
+    """The reason the pages are templated: a value cannot break out into markup."""
+    import copy
+    import yaml
+    data = copy.deepcopy(yaml.safe_load((HERE / "content.yaml").read_text()))
+    data["name"] = "<script>alert(1)</script>"
+    contact = build.read_contact()
+    for page in (build.render_html(data, contact), build.render_print_html(data, contact)):
+        assert "<script>alert(1)</script>" not in page
+        assert "&lt;script&gt;alert(1)&lt;/script&gt;" in page
+
+
 def test_homepage_has_person_data():
     html = read("index.html")
     assert "application/ld+json" in html
